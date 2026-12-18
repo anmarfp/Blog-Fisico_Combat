@@ -23,14 +23,19 @@
 - Teste de formulário com antiforgery e multipart: `tests/FisicoCombat.Tests/Infra/FabricaApp.cs` (`Formularios.EnviarAsync`, `EnviarMultipartAsync`).
 - Operação atômica com Identity + SQLite: `src/FisicoCombat.Web/Pages/Conta/Gerenciar/Index.cshtml.cs` (exclusão do último administrador em `BeginTransactionAsync`).
 
-## Próximos passos (não bloqueantes, registrados em 2026-11-04)
+- Verified: comentário exige no máximo 5 `Pendente` por usuário comum (administradores isentos) e conta excluída com cookie válido encerra a sessão antes do login, porque `EntrarModel.OnGet` redireciona para `/` quando `IsSignedIn`. Source: `src/FisicoCombat.Web/Pages/Postagens/Detalhes.cshtml.cs` (reviewed 8483f29, PR #13).
+- Verified: o login verifica um hash fictício quando o e-mail não existe, e "Minha conta" encerra a sessão de conta bloqueada antes de conferir senha. Source: `Pages/Conta/Entrar.cshtml.cs`, `Pages/Conta/Gerenciar/Index.cshtml.cs` (reviewed 48c47c8, PR #15).
+- Verified: `/Admin/Postagens` e `/Admin/Comentarios` paginam 20 por página pelo parcial `Pages/Admin/_Paginacao.cshtml` (reviewed b30534e, PR #14).
 
-- Publicar o blog (Azure App Service, camada gratuita): exige conta Azure do responsável e aprovação explícita; configurar `ConnectionStrings__Padrao` e `Armazenamento__PastaUploads` em `/home/data`, `AdminInicial__*` e `AllowedHosts`.
+## Próximos passos (não bloqueantes; revisados em 2026-12-18)
+
+- Feitos em 2026-12-18 (PRs #13–#15): sessão de conta excluída, limite de comentários, paginação do admin, bloqueio em "Minha conta" e tempo de login.
 - Política de privacidade: incluir contato do controlador (e-mail/WhatsApp do CT) — depende do responsável.
 - Cadastro: verificação de idade/consentimento do responsável para menores (LGPD art. 14) — decisão do responsável.
-- Comentário com cookie válido de conta excluída: hoje cai no login e volta ao início sem mensagem; encerrar a sessão (`SignOut`) e testar com cookie real.
-- Limite de envio de comentários por usuário (fila de moderação).
-- Paginação nas listas do admin e da moderação; checagem de bloqueio antes de validar senha em "Minha conta"; equalizar tempo de login para e-mail inexistente.
+- HTTPS em produção: no plano grátis do MonsterASP é pedido ao suporte (`deployment.md`).
+- Atualizar `Microsoft.AspNetCore.Identity.EntityFrameworkCore` e `Microsoft.Extensions.Identity.Core` 10.0.14: o build emite NU1902/NU1903 (GHSA-fq9x-gv3c-8fxr alta, GHSA-47j5-f64q-w7xc moderada). Evidência: build de d67b7af em 2026-12-18.
+- Enumeração de contas ainda possível pela mensagem explícita de conta bloqueada no login e por "O e-mail … já está cadastrado." no cadastro (`Services/Localizacao.cs`); mudar exige decisão de UX do responsável. Fonte: revisão de 48c47c8.
+- Limite de comentários sem transação: dois envios simultâneos podem chegar a 6 pendentes (risco baixo). Fonte: revisão de 8483f29.
 
 Each entry should name its evidence and last review date. Transient research
 belongs in the task that used it, not here.
