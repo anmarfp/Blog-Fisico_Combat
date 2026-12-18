@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace FisicoCombat.Web.Pages.Admin.Postagens;
 
-/// <summary>Edita a postagem mantendo slug, data de publicação e autor, para não quebrar links já compartilhados.</summary>
+/// <summary>Edita a postagem mantendo slug e autor, para não quebrar links já compartilhados; a data só muda se informada.</summary>
 public class EditarModel(AppDbContext db, ArmazenamentoImagens imagens) : FormularioPostagemModel(db, imagens)
 {
     public async Task<IActionResult> OnGetAsync(int id)
@@ -13,6 +13,8 @@ public class EditarModel(AppDbContext db, ArmazenamentoImagens imagens) : Formul
         if (postagem is null) return NotFound();
 
         Postagem = postagem;
+        var local = HoraLocal.DeUtc(postagem.PublicadaEm);
+        DataPublicacao = new DateTime(local.Year, local.Month, local.Day, local.Hour, local.Minute, 0);
         LinkYoutube = postagem.YoutubeId is null ? null : $"https://www.youtube.com/watch?v={postagem.YoutubeId}";
         FotoAtual = postagem.ImagemCaminho;
         await CarregarModalidadesAsync();

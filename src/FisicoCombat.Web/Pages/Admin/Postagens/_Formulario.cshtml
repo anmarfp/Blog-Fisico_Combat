@@ -37,6 +37,13 @@
 </div>
 
 <div class="mb-3">
+    <label asp-for="DataPublicacao" class="form-label"></label>
+    <input asp-for="DataPublicacao" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" aria-describedby="ajuda-data" />
+    <div id="ajuda-data" class="form-text">Deixe em branco para usar a data e hora atuais (na edição, mantém a data atual).</div>
+    <span asp-validation-for="DataPublicacao" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
     <label asp-for="LinkYoutube" class="form-label"></label>
     <input asp-for="LinkYoutube" class="form-control" placeholder="https://www.youtube.com/watch?v=..." aria-describedby="ajuda-youtube" />
     <div id="ajuda-youtube" class="form-text">Opcional. Uma mídia precisa de uma foto ou de um vídeo.</div>
