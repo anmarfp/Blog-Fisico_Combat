@@ -92,6 +92,8 @@ public class IndexModel(UserManager<Usuario> usuarios, SignInManager<Usuario> si
     public async Task<IActionResult> OnPostSenhaAsync()
     {
         if (!await CarregarAsync(nameof(Senha))) return Sair();
+        // Conta já bloqueada não confere senha nem mantém a sessão aberta.
+        if (await usuarios.IsLockedOutAsync(Usuario)) return await EncerrarPorBloqueioAsync();
         if (!ModelState.IsValid) return Page();
 
         var resultado = await usuarios.ChangePasswordAsync(Usuario, Senha.SenhaAtual, Senha.NovaSenha);
@@ -117,6 +119,8 @@ public class IndexModel(UserManager<Usuario> usuarios, SignInManager<Usuario> si
     public async Task<IActionResult> OnPostExcluirAsync()
     {
         if (!await CarregarAsync(nameof(Exclusao))) return Sair();
+        // Conta já bloqueada não confere senha nem mantém a sessão aberta.
+        if (await usuarios.IsLockedOutAsync(Usuario)) return await EncerrarPorBloqueioAsync();
         if (!ModelState.IsValid) return Page();
 
         if (!await usuarios.CheckPasswordAsync(Usuario, Exclusao.SenhaAtual))
