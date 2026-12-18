@@ -10,10 +10,17 @@ namespace FisicoCombat.Web.Pages.Admin.Comentarios;
 public class IndexModel(AppDbContext db) : PageModel
 {
     public const string Todos = "Todos";
+    public const int PorPagina = 20;
 
     /// <summary>Filtro vindo da URL: Pendente (padrão), Aprovado, Rejeitado ou Todos.</summary>
     [BindProperty(SupportsGet = true)]
     public string? Status { get; set; }
+
+    /// <summary>Página atual vinda da URL ou do formulário de ação; ajustada ao intervalo válido em GET.</summary>
+    [BindProperty(SupportsGet = true)]
+    public int Pagina { get; set; } = 1;
+
+    public int TotalPaginas { get; private set; }
 
     public List<Comentario> Comentarios { get; private set; } = [];
 
@@ -25,12 +32,26 @@ public class IndexModel(AppDbContext db) : PageModel
 
     public string FiltroAtual => Filtro?.ToString() ?? Todos;
 
-
     public async Task OnGetAsync()
     {
-        var consulta = db.Comentarios.AsNoTracking().Include(c => c.Usuario).Include(c => c.Postagem).AsQueryable();
+        var consulta = db.Comentarios.AsNoTracking();
         if (Filtro is { } status) consulta = consulta.Where(c => c.Status == status);
-        Comentarios = await consulta.OrderByDescending(c => c.CriadoEm).ThenByDescending(c => c.Id).ToListAsync();
+        var total = await consulta.CountAsync();
+        TotalPaginas = Math.Max(1, (total + PorPagina - 1) / PorPagina);
+        Pagina = Math.Clamp(Pagina, 1, TotalPaginas);
+        Comentarios = await consulta
+            .Include(c => c.Usuario).Include(c => c.Postagem)
+            .OrderByDescending(c => c.CriadoEm).ThenByDescending(c => c.Id)
+            .Skip((Pagina - 1) * PorPagina).Take(PorPagina)
+            .ToListAsync();
+    }
+
+    /// <summary>Parâmetros de consulta com o filtro de status ativo, para os links de paginação.</summary>
+    public Dictionary<string, string> Rota(int pagina)
+    {
+        var rota = new Dictionary<string, string> { ["status"] = FiltroAtual };
+        if (pagina > 1) rota["pagina"] = pagina.ToString();
+        return rota;
     }
 
     public Task<IActionResult> OnPostAprovarAsync(int id) => MudarStatusAsync(id, StatusComentario.Aprovado, "Comentário aprovado e publicado.");
@@ -41,7 +62,7 @@ public class IndexModel(AppDbContext db) : PageModel
     {
         if (await db.Comentarios.Where(c => c.Id == id).ExecuteDeleteAsync() == 0) return NotFound();
         TempData["Mensagem"] = "Comentário excluído.";
-        return RedirectToPage(new { status = FiltroAtual });
+        return Redirecionar();
     }
 
     private async Task<IActionResult> MudarStatusAsync(int id, StatusComentario novo, string mensagem)
@@ -50,6 +71,9 @@ public class IndexModel(AppDbContext db) : PageModel
             .ExecuteUpdateAsync(s => s.SetProperty(c => c.Status, novo));
         if (alterados == 0) return NotFound();
         TempData["Mensagem"] = mensagem;
-        return RedirectToPage(new { status = FiltroAtual });
+        return Redirecionar();
     }
+
+    private RedirectToPageResult Redirecionar() =>
+        RedirectToPage(new { status = FiltroAtual, pagina = Pagina > 1 ? (int?)Pagina : null });
 }

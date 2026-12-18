@@ -1,0 +1,24 @@
+@model (string Destino, int Pagina, int TotalPaginas, Func<int, Dictionary<string, string>> Rota)
+
+@if (Model.TotalPaginas > 1)
+{
+    <nav aria-label="Paginação" class="mt-4">
+        <ul class="pagination flex-wrap">
+            @if (Model.Pagina > 1)
+            {
+                <li class="page-item"><a class="page-link" asp-page="@Model.Destino" asp-all-route-data="Model.Rota(Model.Pagina - 1)">Anterior</a></li>
+            }
+            @for (var i = 1; i <= Model.TotalPaginas; i++)
+            {
+                <li class="page-item @(i == Model.Pagina ? "active" : "")">
+                    <a class="page-link" asp-page="@Model.Destino" asp-all-route-data="Model.Rota(i)"
+                       aria-current="@(i == Model.Pagina ? "page" : null)">@i</a>
+                </li>
+            }
+            @if (Model.Pagina < Model.TotalPaginas)
+            {
+                <li class="page-item"><a class="page-link" asp-page="@Model.Destino" asp-all-route-data="Model.Rota(Model.Pagina + 1)">Próxima</a></li>
+            }
+        </ul>
+    </nav>
+}
