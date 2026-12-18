@@ -1,0 +1,167 @@
+{
+  "schema": "aihaus.evidence.v1",
+  "verdict": "PASS",
+  "commit": "8d50dd9 (main 14b754a)",
+  "acceptance": [
+    {
+      "criterion": "Criar postagem tem o campo opcional \"Data de publicação (horário de Brasília)\" (`datetime-local`); vazio grava a data e hora atuais (comportamento de hoje); preenchido grava a data informada convertida de Brasília para UTC.",
+      "status": "satisfied",
+      "executable": true,
+      "evidence": [
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build --filter \"FullyQualifiedName~DataPublicacaoTests\" -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main 14b754a: 6 aprovados, 0 falhas."
+        },
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main 14b754a: suíte completa 170 aprovados; build 0 erros."
+        },
+        {
+          "rung": "ran",
+          "source": "ci",
+          "command": "GitHub Actions CI (build-test, deploy)",
+          "exit_code": 0,
+          "detail": "PR #19 com CI verde; deploy de 14b754a concluído."
+        },
+        {
+          "rung": "written",
+          "detail": "Revisão independente somente leitura no SHA 8d50dd9: PASS, sem achados bloqueantes."
+        }
+      ]
+    },
+    {
+      "criterion": "Editar postagem mostra o campo preenchido com a data atual da postagem em horário de Brasília; alterar grava a nova data; deixar vazio mantém a data existente.",
+      "status": "satisfied",
+      "executable": true,
+      "evidence": [
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build --filter \"FullyQualifiedName~DataPublicacaoTests\" -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main 14b754a: 6 aprovados, 0 falhas."
+        },
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main 14b754a: suíte completa 170 aprovados; build 0 erros."
+        },
+        {
+          "rung": "ran",
+          "source": "ci",
+          "command": "GitHub Actions CI (build-test, deploy)",
+          "exit_code": 0,
+          "detail": "PR #19 com CI verde; deploy de 14b754a concluído."
+        },
+        {
+          "rung": "written",
+          "detail": "Revisão independente somente leitura no SHA 8d50dd9: PASS, sem achados bloqueantes."
+        }
+      ]
+    },
+    {
+      "criterion": "Data no futuro (depois do momento atual em Brasília) é recusada com a mensagem \"A data de publicação não pode estar no futuro.\" e nada é gravado.",
+      "status": "satisfied",
+      "executable": true,
+      "evidence": [
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build --filter \"FullyQualifiedName~DataPublicacaoTests\" -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main 14b754a: 6 aprovados, 0 falhas."
+        },
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main 14b754a: suíte completa 170 aprovados; build 0 erros."
+        },
+        {
+          "rung": "ran",
+          "source": "ci",
+          "command": "GitHub Actions CI (build-test, deploy)",
+          "exit_code": 0,
+          "detail": "PR #19 com CI verde; deploy de 14b754a concluído."
+        },
+        {
+          "rung": "written",
+          "detail": "Revisão independente somente leitura no SHA 8d50dd9: PASS, sem achados bloqueantes."
+        }
+      ]
+    },
+    {
+      "criterion": "As listas e a página da postagem passam a ordenar e exibir pela data informada (sem mudança nessas páginas além do efeito da data).",
+      "status": "satisfied",
+      "executable": true,
+      "evidence": [
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build --filter \"FullyQualifiedName~DataPublicacaoTests\" -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main 14b754a: 6 aprovados, 0 falhas."
+        },
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main 14b754a: suíte completa 170 aprovados; build 0 erros."
+        },
+        {
+          "rung": "ran",
+          "source": "ci",
+          "command": "GitHub Actions CI (build-test, deploy)",
+          "exit_code": 0,
+          "detail": "PR #19 com CI verde; deploy de 14b754a concluído."
+        },
+        {
+          "rung": "written",
+          "detail": "Revisão independente somente leitura no SHA 8d50dd9: PASS, sem achados bloqueantes."
+        }
+      ]
+    },
+    {
+      "criterion": "Testes de integração cobrem os critérios acima e a suíte completa passa.",
+      "status": "satisfied",
+      "executable": true,
+      "evidence": [
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build --filter \"FullyQualifiedName~DataPublicacaoTests\" -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main 14b754a: 6 aprovados, 0 falhas."
+        },
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main 14b754a: suíte completa 170 aprovados; build 0 erros."
+        },
+        {
+          "rung": "ran",
+          "source": "ci",
+          "command": "GitHub Actions CI (build-test, deploy)",
+          "exit_code": 0,
+          "detail": "PR #19 com CI verde; deploy de 14b754a concluído."
+        },
+        {
+          "rung": "written",
+          "detail": "Revisão independente somente leitura no SHA 8d50dd9: PASS, sem achados bloqueantes."
+        }
+      ]
+    }
+  ]
+}
