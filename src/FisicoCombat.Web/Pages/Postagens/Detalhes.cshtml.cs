@@ -9,8 +9,11 @@ using Microsoft.EntityFrameworkCore;
 namespace FisicoCombat.Web.Pages.Postagens;
 
 /// <summary>Exibe uma postagem, seus comentários aprovados (RF10) e os botões de compartilhar (RF11).</summary>
-public class DetalhesModel(AppDbContext db, UserManager<Usuario> usuarios) : PageModel
+public class DetalhesModel(AppDbContext db, UserManager<Usuario> usuarios, SignInManager<Usuario> signIn) : PageModel
 {
+    /// <summary>Limite de comentários pendentes de moderação por usuário comum em todo o blog.</summary>
+    public const int LimitePendentes = 5;
+
     public Postagem Postagem { get; private set; } = null!;
     public List<Comentario> Comentarios { get; private set; } = [];
 
@@ -38,15 +41,38 @@ public class DetalhesModel(AppDbContext db, UserManager<Usuario> usuarios) : Pag
 
     public async Task<IActionResult> OnPostComentarAsync(int id)
     {
-        // Conta excluída com cookie ainda válido também precisa entrar de novo (evita erro de chave estrangeira).
-        var autor = User.Identity?.IsAuthenticated == true ? await usuarios.GetUserAsync(User) : null;
-        if (autor is null) return Challenge();
+        if (User.Identity?.IsAuthenticated != true) return Challenge();
+
+        // Conta excluída com cookie ainda válido: encerra a sessão para o login não redirecionar de volta ao início.
+        var autor = await usuarios.GetUserAsync(User);
+        if (autor is null)
+        {
+            await signIn.SignOutAsync();
+            var slugPostagem = await db.Postagens.Where(p => p.Id == id).Select(p => p.Slug).FirstOrDefaultAsync();
+            var retorno = slugPostagem is not null
+                ? Url.Page("/Postagens/Detalhes", new { id, slug = slugPostagem })
+                : null;
+            TempData["Mensagem"] = "Sua sessão expirou. Entre novamente para comentar.";
+            return RedirectToPage("/Conta/Entrar", new { ReturnUrl = retorno });
+        }
 
         if (!ModelState.IsValid)
             return await CarregarAsync(id) ? Page() : NotFound();
 
         var slug = await db.Postagens.Where(p => p.Id == id).Select(p => p.Slug).FirstOrDefaultAsync();
         if (slug is null) return NotFound();
+
+        if (!await usuarios.IsInRoleAsync(autor, Papeis.Administrador))
+        {
+            var pendentes = await db.Comentarios
+                .CountAsync(c => c.UsuarioId == autor.Id && c.Status == StatusComentario.Pendente);
+            if (pendentes >= LimitePendentes)
+            {
+                ModelState.AddModelError(nameof(Texto),
+                    $"Você já tem {LimitePendentes} comentários aguardando moderação. Aguarde a aprovação do administrador para enviar outros.");
+                return await CarregarAsync(id) ? Page() : NotFound();
+            }
+        }
 
         db.Comentarios.Add(new Comentario
         {
