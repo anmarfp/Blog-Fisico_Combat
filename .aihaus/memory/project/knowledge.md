@@ -29,7 +29,8 @@
 
 ## Próximos passos (não bloqueantes; revisados em 2026-12-18)
 
-- Feitos em 2026-12-18 (PRs #13–#15): sessão de conta excluída, limite de comentários, paginação do admin, bloqueio em "Minha conta" e tempo de login.
+- Feitos em 2026-12-18 (PRs #13–#15): sessão de conta excluída, limite de comentários, paginação do admin, bloqueio em "Minha conta" e tempo de login. PR #16: guia do questionário (`documentacao/questionario.md`).
+- Objetivo 5 da AE III: o responsável monta o Google Forms pelo guia; quando informar o endereço, acrescentar o link no blog (menu ou página inicial) e uma postagem-convite.
 - Política de privacidade: incluir contato do controlador (e-mail/WhatsApp do CT) — depende do responsável.
 - Cadastro: verificação de idade/consentimento do responsável para menores (LGPD art. 14) — decisão do responsável.
 - HTTPS em produção: no plano grátis do MonsterASP é pedido ao suporte (`deployment.md`).
