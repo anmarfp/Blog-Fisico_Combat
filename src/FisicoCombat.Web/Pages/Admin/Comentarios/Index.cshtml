@@ -51,19 +51,22 @@ else
                     </p>
                     <p class="mb-3" style="white-space: pre-line">@c.Texto</p>
                     <div class="d-flex flex-wrap gap-2">
+                        @{
+                            int? paginaAcao = Model.Pagina > 1 ? Model.Pagina : null;
+                        }
                         @if (c.Status != StatusComentario.Aprovado)
                         {
-                            <form method="post" asp-page-handler="Aprovar" asp-route-id="@c.Id" asp-route-status="@Model.FiltroAtual">
+                            <form method="post" asp-page-handler="Aprovar" asp-route-id="@c.Id" asp-route-status="@Model.FiltroAtual" asp-route-pagina="@paginaAcao">
                                 <button type="submit" class="btn btn-primary btn-sm">Aprovar<span class="visually-hidden">@deQuem</span></button>
                             </form>
                         }
                         @if (c.Status != StatusComentario.Rejeitado)
                         {
-                            <form method="post" asp-page-handler="Rejeitar" asp-route-id="@c.Id" asp-route-status="@Model.FiltroAtual">
+                            <form method="post" asp-page-handler="Rejeitar" asp-route-id="@c.Id" asp-route-status="@Model.FiltroAtual" asp-route-pagina="@paginaAcao">
                                 <button type="submit" class="btn btn-outline-primary btn-sm">Rejeitar<span class="visually-hidden">@deQuem</span></button>
                             </form>
                         }
-                        <form method="post" asp-page-handler="Excluir" asp-route-id="@c.Id" asp-route-status="@Model.FiltroAtual">
+                        <form method="post" asp-page-handler="Excluir" asp-route-id="@c.Id" asp-route-status="@Model.FiltroAtual" asp-route-pagina="@paginaAcao">
                             <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Excluir este comentário definitivamente?')">Excluir<span class="visually-hidden">@deQuem</span></button>
                         </form>
                     </div>
@@ -72,3 +75,5 @@ else
         }
     </ul>
 }
+
+<partial name="/Pages/Admin/_Paginacao.cshtml" model='("/Admin/Comentarios/Index", Model.Pagina, Model.TotalPaginas, (Func<int, Dictionary<string, string>>)Model.Rota)' />
