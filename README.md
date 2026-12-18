@@ -73,4 +73,8 @@ dotnet test FisicoCombat.sln -- xUnit.MaxParallelThreads=2
 ```text
 src/FisicoCombat.Web/     aplicação (Models, Data, Services, Pages, wwwroot)
 tests/FisicoCombat.Tests/ testes de unidade e de integração
+documentacao/             diagrama de classes e guia do questionário on-line
 ```
+
+- [Diagrama de classes](documentacao/diagrama-de-classes.md)
+- [Questionário on-line (objetivo 5 da AE III)](documentacao/questionario.md)
