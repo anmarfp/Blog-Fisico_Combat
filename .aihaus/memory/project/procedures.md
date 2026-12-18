@@ -86,9 +86,12 @@ conditions. Do not copy one-off terminal history here.
   linha cada) é criado pelo responsável em `Docs/`; o agente não o lê nem exibe. Antes, teste num
   banco local: `ConnectionStrings__Padrao`, `Armazenamento__PastaUploads` e `AdminInicial__*`
   temporários com `dotnet run --no-launch-profile --urls http://localhost:5099`.
-- Limite: o admin grava `PublicadaEm` como a hora da publicação; a data original vai no texto.
-- Primeira leva: 4 modalidades e 10 postagens em produção em 2026-12-18 (conferido em
-  `/Postagens` com 10 postagens e as 10 imagens com HTTP 200).
+- Data: desde a PR #19 o admin tem o campo opcional "Data de publicação (horário de Brasília)"
+  (`DataPublicacao`, sem datas futuras). `publicar.mjs --ajustar-datas` grava a data de cada post
+  (`data` do `conteudo.json`, às 12h) pelo formulário de edição, de forma idempotente. A data
+  original também fica no fim do texto ("Publicado originalmente no Instagram do CT em …").
+- Primeira leva: 4 modalidades e 10 postagens em produção em 2026-12-18, com as datas originais
+  (conferido em `/Postagens`: 10 postagens de 10/12/2026 a 11/10/2025, 10 imagens com HTTP 200).
 
 ### Atualizar o pacote aihaus
 
