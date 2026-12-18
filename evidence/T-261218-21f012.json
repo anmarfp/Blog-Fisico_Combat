@@ -1,0 +1,135 @@
+{
+  "schema": "aihaus.evidence.v1",
+  "verdict": "PASS",
+  "commit": "b30534e (main d67b7af)",
+  "acceptance": [
+    {
+      "criterion": "`/Admin/Postagens` mostra 20 postagens por página, na ordem atual (mais recentes primeiro), com parâmetro `pagina`; a navegação só aparece com mais de uma página.",
+      "status": "satisfied",
+      "executable": true,
+      "evidence": [
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build --filter \"FullyQualifiedName~PaginacaoTests\" -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: 5 aprovados, 0 falhas."
+        },
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: suíte completa 164 aprovados, 0 falhas; build 0 erros."
+        },
+        {
+          "rung": "ran",
+          "source": "ci",
+          "command": "GitHub Actions CI (build-test)",
+          "exit_code": 0,
+          "detail": "PR #14 com CI verde antes do merge."
+        },
+        {
+          "rung": "written",
+          "detail": "Revisão independente somente leitura no SHA b30534e: PASS, sem achados bloqueantes."
+        }
+      ]
+    },
+    {
+      "criterion": "`/Admin/Comentarios` mostra 20 comentários por página, na ordem atual, e os links de página preservam o filtro `status`; aprovar, rejeitar e excluir voltam para a mesma página e filtro.",
+      "status": "satisfied",
+      "executable": true,
+      "evidence": [
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build --filter \"FullyQualifiedName~PaginacaoTests\" -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: 5 aprovados, 0 falhas."
+        },
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: suíte completa 164 aprovados, 0 falhas; build 0 erros."
+        },
+        {
+          "rung": "ran",
+          "source": "ci",
+          "command": "GitHub Actions CI (build-test)",
+          "exit_code": 0,
+          "detail": "PR #14 com CI verde antes do merge."
+        },
+        {
+          "rung": "written",
+          "detail": "Revisão independente somente leitura no SHA b30534e: PASS, sem achados bloqueantes."
+        }
+      ]
+    },
+    {
+      "criterion": "Página menor que 1 vira 1 e maior que o total vira a última (como em `/Postagens`).",
+      "status": "satisfied",
+      "executable": true,
+      "evidence": [
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build --filter \"FullyQualifiedName~PaginacaoTests\" -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: 5 aprovados, 0 falhas."
+        },
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: suíte completa 164 aprovados, 0 falhas; build 0 erros."
+        },
+        {
+          "rung": "ran",
+          "source": "ci",
+          "command": "GitHub Actions CI (build-test)",
+          "exit_code": 0,
+          "detail": "PR #14 com CI verde antes do merge."
+        },
+        {
+          "rung": "written",
+          "detail": "Revisão independente somente leitura no SHA b30534e: PASS, sem achados bloqueantes."
+        }
+      ]
+    },
+    {
+      "criterion": "Testes de integração cobrem os critérios acima e a suíte completa passa.",
+      "status": "satisfied",
+      "executable": true,
+      "evidence": [
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build --filter \"FullyQualifiedName~PaginacaoTests\" -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: 5 aprovados, 0 falhas."
+        },
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: suíte completa 164 aprovados, 0 falhas; build 0 erros."
+        },
+        {
+          "rung": "ran",
+          "source": "ci",
+          "command": "GitHub Actions CI (build-test)",
+          "exit_code": 0,
+          "detail": "PR #14 com CI verde antes do merge."
+        },
+        {
+          "rung": "written",
+          "detail": "Revisão independente somente leitura no SHA b30534e: PASS, sem achados bloqueantes."
+        }
+      ]
+    }
+  ]
+}

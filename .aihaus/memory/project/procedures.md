@@ -16,8 +16,9 @@ conditions. Do not copy one-off terminal history here.
 
 - Pré-requisito: .NET 10 SDK (10.0.403). Em shells abertos antes da instalação,
   acrescente `C:\Program Files\dotnet` ao PATH.
-- `dotnet build FisicoCombat.sln -v q` (exit 0 esperado, sem avisos).
-- `dotnet test FisicoCombat.sln -- xUnit.MaxParallelThreads=2` (143 testes em ~10 s; paralelismo
+- `dotnet build FisicoCombat.sln -v q` (exit 0 esperado; desde 2026-12 há 8 avisos NuGet
+  NU1902/NU1903 dos pacotes Identity 10.0.14 — ver `knowledge.md`; nenhum aviso CS).
+- `dotnet test FisicoCombat.sln -- xUnit.MaxParallelThreads=2` (164 testes em ~20 s em d67b7af; paralelismo
   limitado; cada classe de teste sobe o app com SQLite em memória próprio via
   `tests/FisicoCombat.Tests/Infra/FabricaApp.cs`, reviewed 1efc7a8).
 - Migrações: `dotnet ef migrations add <Nome> --project src/FisicoCombat.Web
@@ -50,6 +51,24 @@ conditions. Do not copy one-off terminal history here.
 7. Verificação final em clone limpo; `evidence/<tarefa>.json`
    (`node .aihaus/tools/evidence-validate.mjs`), mover tarefa para `done`,
    remover worktrees já integradas (`git worktree remove`, `git branch -D`).
+   O `gh pr merge --delete-branch` avisa que não apagou a branch local quando a
+   worktree ainda existe; é inofensivo (remova a worktree e depois a branch).
+
+### Executores pelo Antigravity CLI (usado em 2026-12-18, PRs #13–#15)
+
+- CLI: `agy` (em `%LOCALAPPDATA%\agy\bin`). Modelos: `agy models` (em 2026-12-18 não havia
+  "argon" nem "3.8 flash"; o responsável escolheu `gemini-4-neon-high`). Pergunte antes de
+  trocar de modelo: o harness proíbe substituição silenciosa.
+- Disparo sem interação, um por worktree, em segundo plano:
+  `cd <worktree> && agy --model gemini-4-neon-high --effort high --dangerously-skip-permissions --print-timeout 0 -p "$(cat comum.md briefing.md)" > log 2>&1`.
+  O relatório final sai no stdout; o log fica vazio enquanto o agente trabalha (não é falha;
+  confira `tasklist | grep agy` e `git -C <worktree> status`). Cada execução levou ~5–7 min (medido pelos logs).
+- Briefings ficam fora da worktree (scratchpad do orquestrador), para não sujar o scope-check.
+  Um briefing comum (regras, testes, entrega, linha `Co-Authored-By: Gemini Neon`) mais um
+  específico por tarefa com causa raiz, owned files e comando de scope-check pronto.
+- Revisão em outra família: subagente Claude novo, somente leitura, no SHA candidato,
+  rodando só o filtro de testes da tarefa (a suíte completa roda no ensaio de integração).
+- O deploy tem `concurrency: publicacao-producao`: mergear várias PRs seguidas é seguro.
 
 ### Atualizar o pacote aihaus
 
@@ -61,7 +80,10 @@ conditions. Do not copy one-off terminal history here.
 
 - Sessão do usuário: orquestrador. Executores: subagentes de implementação em
   worktrees isoladas, no máximo 4 em paralelo, um commit descritivo cada, sem push.
-- Revisão: agente separado, somente leitura, sobre o SHA candidato.
+  Perfil pedido pelo responsável em 2026-12-18: Antigravity (`agy`) com raciocínio High;
+  modelo `gemini-4-neon-high` (argon e 3.8 flash indisponíveis).
+- Revisão: agente separado, somente leitura, sobre o SHA candidato (de preferência outra
+  família de modelo que a do executor).
 - Testes: `xUnit.MaxParallelThreads=2`.
 
 ## Autonomy

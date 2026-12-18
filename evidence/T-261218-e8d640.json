@@ -1,0 +1,103 @@
+{
+  "schema": "aihaus.evidence.v1",
+  "verdict": "PASS",
+  "commit": "48c47c8 (main d67b7af)",
+  "acceptance": [
+    {
+      "criterion": "Dada uma conta bloqueada (lockout ativo), quando a pessoa logada tenta trocar a senha ou excluir a conta em \"Minha conta\", então a senha digitada não é conferida (nem certa nem errada altera nada), a sessão é encerrada e ela vai para `/Conta/Entrar` com a mensagem de bloqueio já existente; a conta não é excluída e a senha não muda.",
+      "status": "satisfied",
+      "executable": true,
+      "evidence": [
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build --filter \"FullyQualifiedName~EndurecimentoTests\" -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: 7 aprovados, 0 falhas."
+        },
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: suíte completa 164 aprovados, 0 falhas; build 0 erros."
+        },
+        {
+          "rung": "ran",
+          "source": "ci",
+          "command": "GitHub Actions CI (build-test)",
+          "exit_code": 0,
+          "detail": "PR #15 com CI verde antes do merge."
+        },
+        {
+          "rung": "written",
+          "detail": "Revisão independente somente leitura no SHA 48c47c8: PASS, sem achados bloqueantes."
+        }
+      ]
+    },
+    {
+      "criterion": "No login, um e-mail inexistente passa pela mesma verificação de hash de senha que um e-mail existente (tempo equivalente), mantendo a mensagem única \"E-mail ou senha incorretos.\".",
+      "status": "satisfied",
+      "executable": true,
+      "evidence": [
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build --filter \"FullyQualifiedName~EndurecimentoTests\" -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: 7 aprovados, 0 falhas."
+        },
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: suíte completa 164 aprovados, 0 falhas; build 0 erros."
+        },
+        {
+          "rung": "ran",
+          "source": "ci",
+          "command": "GitHub Actions CI (build-test)",
+          "exit_code": 0,
+          "detail": "PR #15 com CI verde antes do merge."
+        },
+        {
+          "rung": "written",
+          "detail": "Revisão independente somente leitura no SHA 48c47c8: PASS, sem achados bloqueantes."
+        }
+      ]
+    },
+    {
+      "criterion": "Testes de integração cobrem os critérios acima (o do tempo, de forma determinística, verificando que o hash é calculado) e a suíte completa passa.",
+      "status": "satisfied",
+      "executable": true,
+      "evidence": [
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build --filter \"FullyQualifiedName~EndurecimentoTests\" -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: 7 aprovados, 0 falhas."
+        },
+        {
+          "rung": "ran",
+          "source": "tool",
+          "command": "dotnet test FisicoCombat.sln --no-build -- xUnit.MaxParallelThreads=2",
+          "exit_code": 0,
+          "detail": "Clone limpo de main d67b7af: suíte completa 164 aprovados, 0 falhas; build 0 erros."
+        },
+        {
+          "rung": "ran",
+          "source": "ci",
+          "command": "GitHub Actions CI (build-test)",
+          "exit_code": 0,
+          "detail": "PR #15 com CI verde antes do merge."
+        },
+        {
+          "rung": "written",
+          "detail": "Revisão independente somente leitura no SHA 48c47c8: PASS, sem achados bloqueantes."
+        }
+      ]
+    }
+  ]
+}

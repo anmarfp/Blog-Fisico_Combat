@@ -1,0 +1,64 @@
+{
+  "schema": "aihaus.evidence.v1",
+  "verdict": "PASS",
+  "commit": "6e78cbd",
+  "acceptance": [
+    {
+      "criterion": "`documentacao/questionario.md` traz as perguntas (com tipo e opções), o passo a passo para montar no Google Forms sem coletar e-mail nem dado pessoal, o texto de apresentação/consentimento, o plano de divulgação e o roteiro de análise que cruza as respostas com as visualizações por postagem e por modalidade do painel `/Admin`.",
+      "status": "satisfied",
+      "executable": false,
+      "evidence": [
+        {
+          "rung": "verified",
+          "source": "tool",
+          "command": "node .aihaus/tools/scope-check.mjs --base 08d6e43 --allow documentacao/questionario.md --allow README.md --json",
+          "exit_code": 0,
+          "detail": "Só documentacao/questionario.md e README.md mudaram no candidato 6e78cbd."
+        },
+        {
+          "rung": "written",
+          "artifact": "documentacao/questionario.md",
+          "detail": "Leitura integral pelo orquestrador no SHA 6e78cbd: 8 perguntas aprovadas com tipo, opções e obrigatoriedade; ligação com objetivo 5 e ODS 3/4; passo a passo sem coleta de e-mail; divulgação; roteiro de análise com o painel /Admin; LGPD. Integrado pela PR #16."
+        }
+      ]
+    },
+    {
+      "criterion": "O documento liga as perguntas ao objetivo 5 da AE III e às ODS 3 e 4.",
+      "status": "satisfied",
+      "executable": false,
+      "evidence": [
+        {
+          "rung": "verified",
+          "source": "tool",
+          "command": "node .aihaus/tools/scope-check.mjs --base 08d6e43 --allow documentacao/questionario.md --allow README.md --json",
+          "exit_code": 0,
+          "detail": "Só documentacao/questionario.md e README.md mudaram no candidato 6e78cbd."
+        },
+        {
+          "rung": "written",
+          "artifact": "documentacao/questionario.md",
+          "detail": "Leitura integral pelo orquestrador no SHA 6e78cbd: 8 perguntas aprovadas com tipo, opções e obrigatoriedade; ligação com objetivo 5 e ODS 3/4; passo a passo sem coleta de e-mail; divulgação; roteiro de análise com o painel /Admin; LGPD. Integrado pela PR #16."
+        }
+      ]
+    },
+    {
+      "criterion": "O `README.md` aponta para o documento.",
+      "status": "satisfied",
+      "executable": false,
+      "evidence": [
+        {
+          "rung": "verified",
+          "source": "tool",
+          "command": "node .aihaus/tools/scope-check.mjs --base 08d6e43 --allow documentacao/questionario.md --allow README.md --json",
+          "exit_code": 0,
+          "detail": "Só documentacao/questionario.md e README.md mudaram no candidato 6e78cbd."
+        },
+        {
+          "rung": "written",
+          "artifact": "documentacao/questionario.md",
+          "detail": "Leitura integral pelo orquestrador no SHA 6e78cbd: 8 perguntas aprovadas com tipo, opções e obrigatoriedade; ligação com objetivo 5 e ODS 3/4; passo a passo sem coleta de e-mail; divulgação; roteiro de análise com o painel /Admin; LGPD. Integrado pela PR #16."
+        }
+      ]
+    }
+  ]
+}
