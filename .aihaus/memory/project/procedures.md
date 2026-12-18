@@ -70,6 +70,26 @@ conditions. Do not copy one-off terminal history here.
   rodando só o filtro de testes da tarefa (a suíte completa roda no ensaio de integração).
 - O deploy tem `concurrency: publicacao-producao`: mergear várias PRs seguidas é seguro.
 
+### Popular o blog com posts do Instagram (usado em 2026-12-18)
+
+- Autorização: o responsável (professor do CT) confirmou em 2026-12-18 a autorização de uso de
+  imagem dos alunos e dos responsáveis para as fotos do perfil público @fisicocombat.
+- Leitura: o perfil e as publicações abrem sem login pelo subagente `web-fetch` (legenda, data
+  e URL assinada da imagem). Pelo `curl`, a página devolve só a casca em JavaScript. As imagens
+  baixam pelo `curl` direto da CDN (`scontent-*.cdninstagram.com`) enquanto a URL vale (`oe=`).
+  Erro 403 indica URL transcrita com erro: peça a URL de novo.
+- Conteúdo local, fora do Git (fotos de menores, repositório público): `Docs/conteudo-instagram/`
+  com `conteudo.json` (modalidades e postagens), `fotos/` e `publicar.mjs`.
+- Publicação: `node Docs/conteudo-instagram/publicar.mjs <url> <arquivo-credenciais> [--simular]`.
+  Ele entra pelos formulários do admin (antiforgery e cookies), cria as modalidades que faltam e
+  as postagens com foto, sem duplicar títulos. O arquivo de credenciais (e-mail e senha, uma
+  linha cada) é criado pelo responsável em `Docs/`; o agente não o lê nem exibe. Antes, teste num
+  banco local: `ConnectionStrings__Padrao`, `Armazenamento__PastaUploads` e `AdminInicial__*`
+  temporários com `dotnet run --no-launch-profile --urls http://localhost:5099`.
+- Limite: o admin grava `PublicadaEm` como a hora da publicação; a data original vai no texto.
+- Primeira leva: 4 modalidades e 10 postagens em produção em 2026-12-18 (conferido em
+  `/Postagens` com 10 postagens e as 10 imagens com HTTP 200).
+
 ### Atualizar o pacote aihaus
 
 - npm 12 bloqueia tarballs por URL: use `npm exec --yes --allow-remote=root
