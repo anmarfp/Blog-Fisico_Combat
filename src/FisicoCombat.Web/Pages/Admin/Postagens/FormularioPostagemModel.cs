@@ -18,6 +18,11 @@ public abstract class FormularioPostagemModel(AppDbContext db, ArmazenamentoImag
     [BindProperty]
     public Postagem Postagem { get; set; } = new();
 
+    /// <summary>Data de publicação opcional no horário de Brasília; separada de Postagem para evitar over-posting.</summary>
+    [BindProperty]
+    [Display(Name = "Data de publicação (horário de Brasília)")]
+    public DateTime? DataPublicacao { get; set; }
+
     [BindProperty]
     [Display(Name = "Link do vídeo no YouTube")]
     public string? LinkYoutube { get; set; }
@@ -64,6 +69,8 @@ public abstract class FormularioPostagemModel(AppDbContext db, ArmazenamentoImag
             ModelState.AddModelError("Postagem.ImagemDescricao", "Descreva a foto (texto alternativo para leitores de tela).");
         if (Postagem.Tipo == TipoPostagem.Midia && !teraFoto && !linkInformado)
             ModelState.AddModelError(string.Empty, "Uma mídia precisa de uma foto ou de um link do YouTube.");
+        if (DataPublicacao is DateTime data && data > HoraLocal.Agora)
+            ModelState.AddModelError(nameof(DataPublicacao), "A data de publicação não pode estar no futuro.");
 
         if (!ModelState.IsValid) return false;
 
@@ -88,6 +95,8 @@ public abstract class FormularioPostagemModel(AppDbContext db, ArmazenamentoImag
         destino.ModalidadeId = Postagem.ModalidadeId;
         destino.YoutubeId = youtubeId;
         destino.ImagemDescricao = destino.ImagemCaminho is null ? null : Postagem.ImagemDescricao!.Trim();
+        if (DataPublicacao is DateTime dataPublicacao)
+            destino.PublicadaEm = HoraLocal.ParaUtc(dataPublicacao);
         return true;
     }
 }
